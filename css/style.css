@@ -1,0 +1,537 @@
+body {
+  background-color: #F7F2F0;
+  color: black;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top-header {
+  position: relative;
+  height: 40px;
+  margin: 10px 20px;
+}
+
+.left-header {
+  position: absolute;
+  left: 0;
+  top: 5px;
+}
+
+.divStand {
+  margin-left: 108px;
+  margin-top: 41px;
+}
+
+.standard {
+  font-size: 33px;
+
+}
+
+/* =========================
+   MENU ICON
+========================= */
+
+.menu {
+  position: fixed;
+  left: 35px;
+  top: 11px;
+
+  font-size: 20px;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  z-index: 10002;
+}
+
+/* =========================
+   HISTORY + MEMORY
+========================= */
+
+.history-memory {
+  position: absolute;
+  right: 20px;
+  top: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 30px;
+}
+
+.history-memory button {
+  background: transparent;
+  border: none;
+
+  padding: 5px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.history-memory button:hover {
+  background-color: #e8e3e1;
+  border-radius: 5px;
+}
+
+/* =========================
+   CALCULATOR CONTAINER
+========================= */
+
+.calculator-container {
+  width: 360px;
+
+  /* CHANGED:
+     calculator is now on the LEFT */
+  margin: 20px 0 0 20px;
+
+  position: relative;
+  left: 0;
+}
+
+/* =========================
+   DISPLAY CONTAINER
+========================= */
+
+.display-container {
+  width: 360px;
+  height: 100px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  overflow: hidden;
+}
+
+/* =========================
+   PREVIOUS DISPLAY
+========================= */
+
+.previous-display {
+  width: 360px;
+  min-height: 20px;
+
+  text-align: right;
+
+  font-size: 15px;
+
+  color: #666;
+
+  padding-right: 20px;
+
+  box-sizing: border-box;
+}
+
+/* =========================
+   DISPLAY
+========================= */
+
+#display {
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  font-size: 30px;
+
+  padding: 20px;
+
+  box-sizing: border-box;
+
+  width: 360px;
+  height: 80px;
+
+  background-color: #F7F2F0;
+
+  color: black;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+}
+
+/* =========================
+   MEMORY BUTTONS
+========================= */
+
+.memory-buttons {
+  display: flex;
+
+  gap: 18px;
+
+  margin-bottom: 10px;
+
+  width: 360px;
+}
+
+.memory-buttons button {
+  flex: 1;
+
+  background: transparent;
+
+  border: none;
+
+  color: black;
+
+  font-size: 14px;
+
+  padding: 4px 6px;
+
+  margin: 0;
+
+  cursor: pointer;
+}
+
+.memory-buttons button:hover {
+  background-color: #e8e3e1;
+
+  border-radius: 5px;
+}
+
+/* =========================
+   CALCULATOR ROWS
+========================= */
+
+.row {
+  display: flex;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+
+  width: 360px;
+}
+
+/* =========================
+   CALCULATOR BUTTONS
+========================= */
+
+.row button {
+  width: 80px;
+  height: 55px;
+
+  border: 1px solid #999;
+
+  border-radius: 8px;
+
+  background-color: white;
+
+  color: black;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.row button:hover {
+  background-color: #e8e3e1;
+}
+
+.row button:active {
+  background-color: #d8d3d1;
+}
+
+/* =========================
+   OPERATORS
+========================= */
+
+.row .operator {
+  background-color: white;
+}
+
+/* =========================
+   EQUALS
+========================= */
+
+.row .equals {
+  background-color: blue;
+
+  color: white;
+
+  border: none;
+}
+
+.row .equals:hover {
+  background-color: #0000cc;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: -340px;
+
+  width: 340px;
+  height: 100vh;
+
+  background-color: white;
+
+  padding: 20px;
+  padding-top: 60px;
+
+  box-sizing: border-box;
+
+  transition: left 0.3s ease;
+
+  z-index: 10000;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #999 #f1f1f1;
+}
+
+/* =========================
+   SIDEBAR OPEN
+========================= */
+
+.sidebar.open {
+  left: 0;
+}
+
+/* =========================
+   SIDEBAR SCROLLBAR
+========================= */
+
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #999;
+
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* =========================
+   SIDEBAR DETAILS
+========================= */
+
+.sidebar details {
+  margin-bottom: 20px;
+}
+
+.sidebar details summary {
+  font-size: 18px;
+
+  font-weight: bold;
+
+  margin-bottom: 10px;
+
+  cursor: pointer;
+
+  color: #0000cc;
+}
+
+/* =========================
+   SIDEBAR MENU ITEMS
+========================= */
+
+.menu-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 10px;
+
+  margin-bottom: 3px;
+
+  cursor: pointer;
+
+  border-radius: 6px;
+}
+
+.menu-item:hover {
+  background-color: #e8e3e1;
+}
+
+.menu-item .icon {
+  width: 25px;
+
+  min-width: 25px;
+
+  text-align: center;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.settings {
+  position: absolute;
+
+  bottom: 20px;
+  left: 20px;
+
+  width: 300px;
+
+  box-sizing: border-box;
+}
+
+/* =========================
+   HISTORY
+========================= */
+
+#history {
+  display: none;
+
+  position: fixed;
+
+  top: 70px;
+  right: 30px;
+
+  width: 300px;
+  height: 400px;
+
+  background-color: white;
+
+  color: black;
+
+  border: 1px solid #999;
+
+  border-radius: 8px;
+
+  padding: 15px;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+
+  z-index: 9000;
+}
+
+/* =========================
+   HISTORY TITLE
+========================= */
+
+.history-title {
+  font-size: 18px;
+
+  font-weight: bold;
+
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #ddd;
+
+  margin-bottom: 5px;
+}
+
+/* =========================
+   HISTORY ITEMS
+========================= */
+
+.history-item {
+  padding: 8px;
+
+  border-bottom: 1px solid #ddd;
+
+  font-size: 14px;
+
+  text-align: right;
+}
+
+/* =========================
+   ACTIVE MENU ITEM
+========================= */
+
+.menu-item.active {
+  background-color: #e8e3e1;
+}
+
+/* =========================
+   MODE CONTENT
+========================= */
+
+.mode-content {
+  margin-left: 20px;
+
+  margin-top: 30px;
+
+  padding: 20px;
+}
+
+/* =========================
+   MODE BUTTONS
+========================= */
+
+.mode-content button {
+  cursor: pointer;
+
+  padding: 8px 15px;
+
+  margin: 5px;
+}
+
+/* =========================
+   MODE INPUTS
+========================= */
+
+.mode-content input,
+.mode-content select {
+  padding: 8px;
+
+  margin: 5px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .calculator-container {
+    width: 360px;
+
+    margin: 20px 0 0 20px;
+
+    position: relative;
+    left: 0;
+  }
+
+  #display,
+  .display-container,
+  .memory-buttons,
+  .row {
+    width: 100%;
+  }
+
+  .row button {
+    width: calc(25% - 8px);
+  }
+
+  .memory-buttons {
+    gap: 5px;
+  }
+
+}

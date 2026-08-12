@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Standard</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     TOP HEADER
+===================================================== -->
+
+<div class="top-header">
+
+  <div class="left-header">
+
+    <span class="menu" id="menuBtn">☰</span>
+
+    <!-- CHANGED: Dynamic mode title -->
+    <div class="divStand"><span class="standard" id="currentModeTitle">Standard</span></div>
+
+  </div>
+
+  <div class="history-memory">
+
+    <button type="button" id="historyBtn">
+      History
+    </button>
+
+    <button type="button" id="memoryBtn">
+      Memory
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div class="sidebar" id="sidebar">
+
+  <div class="sidebar-content">
+
+    <!-- ================= CALCULATOR ================= -->
+
+    <details open>
+
+      <summary>Calculator</summary>
+
+      <div class="menu-item">
+
+        <span class="icon">▣</span>
+
+        <span>Standard</span>
+
+        <span class="minimize" id="minimizeBtn">
+          ↗
+        </span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">⚗</span>
+
+        <span>Scientific</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">📈</span>
+
+        <span>Graphing</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">&lt;/&gt;</span>
+
+        <span>Programmer</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">📅</span>
+
+        <span>Date calculation</span>
+
+      </div>
+
+    </details>
+
+
+    <!-- ================= CONVERTER ================= -->
+
+    <details open>
+
+      <summary>Converter</summary>
+
+      <div class="menu-item">
+
+        <span class="icon">💱</span>
+
+        <span>Currency</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">🧊</span>
+
+        <span>Volume</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">📏</span>
+
+        <span>Length</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">⚖</span>
+
+        <span>Weight and mass</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">🌡</span>
+
+        <span>Temperature</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">⚡</span>
+
+        <span>Energy</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">▦</span>
+
+        <span>Area</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">🏎</span>
+
+        <span>Speed</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">◷</span>
+
+        <span>Time</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">⚡</span>
+
+        <span>Power</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">💾</span>
+
+        <span>Data</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">▣</span>
+
+        <span>Pressure</span>
+
+      </div>
+
+      <div class="menu-item">
+
+        <span class="icon">∠</span>
+
+        <span>Angle</span>
+
+      </div>
+
+    </details>
+
+  </div>
+
+
+  <!-- ================= SETTINGS ================= -->
+
+  <div class="menu-item settings">
+
+    <span class="icon">⚙</span>
+
+    <span>Settings</span>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     HISTORY
+===================================================== -->
+
+<div id="history">
+
+  <div class="history-title">
+    History
+  </div>
+
+  <div id="historyList"></div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN CALCULATOR
+===================================================== -->
+
+<main class="calculator-container">
+
+  <!-- ================= DISPLAY ================= -->
+
+  <div class="display-container">
+
+    <div
+      id="previousDisplay"
+      class="previous-display">
+    </div>
+
+    <div
+      id="display"
+      class="display">
+      0
+    </div>
+
+  </div>
+
+
+  <!-- =================================================
+       MEMORY BUTTONS
+  ================================================== -->
+
+  <div class="memory-buttons">
+
+    <button type="button">MC</button>
+    <button type="button">MR</button>
+    <button type="button">M+</button>
+    <button type="button">M-</button>
+    <button type="button">MS</button>
+
+  </div>
+
+
+  <!-- =================================================
+       CALCULATOR BUTTONS
+  ================================================== -->
+
+  <div class="calculator-buttons">
+
+    <!-- ================= ROW 1 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="percentage">
+        %
+      </button>
+
+      <button type="button">
+        CE
+      </button>
+
+      <button
+        type="button"
+        class="clear">
+        C
+      </button>
+
+      <button type="button">
+        ⌫
+      </button>
+
+    </div>
+
+
+    <!-- ================= ROW 2 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="reciprocal">
+        1/x
+      </button>
+
+      <button
+        type="button"
+        class="square">
+        x²
+      </button>
+
+      <button
+        type="button"
+        class="square-root">
+        √x
+      </button>
+
+      <button
+        type="button"
+        class="operator">
+        ÷
+      </button>
+
+    </div>
+
+
+    <!-- ================= ROW 3 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="number">
+        7
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        8
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        9
+      </button>
+
+      <button
+        type="button"
+        class="operator">
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- ================= ROW 4 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="number">
+        4
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        5
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        6
+      </button>
+
+      <button
+        type="button"
+        class="operator">
+        −
+      </button>
+
+    </div>
+
+
+    <!-- ================= ROW 5 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="number">
+        1
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        2
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        3
+      </button>
+
+      <button
+        type="button"
+        class="operator">
+        +
+      </button>
+
+    </div>
+
+
+    <!-- ================= ROW 6 ================= -->
+
+    <div class="row">
+
+      <button
+        type="button"
+        class="sign">
+        +/−
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        0
+      </button>
+
+      <button
+        type="button"
+        class="number">
+        .
+      </button>
+
+      <button
+        type="button"
+        class="equals">
+        =
+      </button>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="./js/app.js" defer></script>
+
+</body>
+
+</html>
